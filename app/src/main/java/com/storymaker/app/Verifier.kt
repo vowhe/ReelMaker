@@ -1,13 +1,17 @@
-package com.reelmaker.app
+package com.storymaker.app
 
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import android.media.MediaMetadataRetriever
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** Structural verification of the exported MP4 (codec, size, frame count, duration, audio). */
+/**
+ * Verifies the exported MP4 itself, not the export settings: stored frame size, rotation tag,
+ * codec, frame count, duration and audio track.
+ */
 object Verifier {
 
     fun verify(file: File, e: Expected): VerifyReport {
@@ -37,29 +41,48 @@ object Verifier {
             val mime = vf.getString(MediaFormat.KEY_MIME) ?: ""
             checks += Check("Codec", mime.equals(e.mime, true), "$mime (wanted ${e.mime})", true)
 
-            // Some encoders store frames sideways and add a rotation tag. Players (and Instagram)
-            // apply that tag, so compare the size as displayed, not the raw stored size.
+            // Real stored pixel size of the video stream.
             val storedW = vf.getInteger(MediaFormat.KEY_WIDTH)
             val storedH = vf.getInteger(MediaFormat.KEY_HEIGHT)
             val rotation = if (vf.containsKey(MediaFormat.KEY_ROTATION)) vf.getInteger(MediaFormat.KEY_ROTATION) else 0
-            val swap = rotation == 90 || rotation == 270
-            val w = if (swap) storedH else storedW
-            val h = if (swap) storedW else storedH
-            val rotNote = if (rotation != 0) ", stored ${storedW}x$storedH rotated $rotation°" else ""
             checks += Check(
-                "Resolution",
-                w == e.width && h == e.height,
-                "${w}x$h as displayed$rotNote (wanted ${e.width}x${e.height})",
+                "Stored size",
+                storedW == e.width && storedH == e.height,
+                "${storedW}x$storedH (wanted ${e.width}x${e.height})",
+                true
+            )
+            checks += Check(
+                "No rotation tag",
+                rotation == 0,
+                if (rotation == 0) "Frames are stored upright" else "Rotation tag $rotation° found",
                 true
             )
             val wantPortrait = e.height > e.width
-            val isPortrait = h > w
             checks += Check(
                 "Orientation",
-                if (e.height == e.width) h == w else wantPortrait == isPortrait,
-                if (h == w) "Square" else if (isPortrait) "Portrait" else "Landscape",
+                if (e.height == e.width) storedW == storedH else (storedH > storedW) == wantPortrait,
+                if (storedH > storedW) "Portrait" else if (storedH == storedW) "Square" else "Landscape",
                 true
             )
+
+            // Second opinion from the platform's metadata reader (what a player would report).
+            val r = MediaMetadataRetriever()
+            try {
+                r.setDataSource(file.absolutePath)
+                val mw = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
+                val mh = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
+                val mr = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+                val dispW = if (mr == 90 || mr == 270) mh else mw
+                val dispH = if (mr == 90 || mr == 270) mw else mh
+                checks += Check(
+                    "Player-reported size",
+                    dispW == e.width && dispH == e.height,
+                    "${dispW}x$dispH (wanted ${e.width}x${e.height})",
+                    true
+                )
+            } finally {
+                r.release()
+            }
 
             var frames = 0
             ex.selectTrack(vIdx)

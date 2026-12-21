@@ -1,4 +1,4 @@
-package com.reelmaker.app
+package com.storymaker.app
 
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
