@@ -37,9 +37,29 @@ object Verifier {
             val mime = vf.getString(MediaFormat.KEY_MIME) ?: ""
             checks += Check("Codec", mime.equals(e.mime, true), "$mime (wanted ${e.mime})", true)
 
-            val w = vf.getInteger(MediaFormat.KEY_WIDTH)
-            val h = vf.getInteger(MediaFormat.KEY_HEIGHT)
-            checks += Check("Resolution", w == e.width && h == e.height, "${w}x$h (wanted ${e.width}x${e.height})", true)
+            // Some encoders store frames sideways and add a rotation tag. Players (and Instagram)
+            // apply that tag, so compare the size as displayed, not the raw stored size.
+            val storedW = vf.getInteger(MediaFormat.KEY_WIDTH)
+            val storedH = vf.getInteger(MediaFormat.KEY_HEIGHT)
+            val rotation = if (vf.containsKey(MediaFormat.KEY_ROTATION)) vf.getInteger(MediaFormat.KEY_ROTATION) else 0
+            val swap = rotation == 90 || rotation == 270
+            val w = if (swap) storedH else storedW
+            val h = if (swap) storedW else storedH
+            val rotNote = if (rotation != 0) ", stored ${storedW}x$storedH rotated $rotation°" else ""
+            checks += Check(
+                "Resolution",
+                w == e.width && h == e.height,
+                "${w}x$h as displayed$rotNote (wanted ${e.width}x${e.height})",
+                true
+            )
+            val wantPortrait = e.height > e.width
+            val isPortrait = h > w
+            checks += Check(
+                "Orientation",
+                if (e.height == e.width) h == w else wantPortrait == isPortrait,
+                if (h == w) "Square" else if (isPortrait) "Portrait" else "Landscape",
+                true
+            )
 
             var frames = 0
             ex.selectTrack(vIdx)

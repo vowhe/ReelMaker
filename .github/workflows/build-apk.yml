@@ -25,21 +25,29 @@ jobs:
 
       - name: Create signing key
         run: |
-          keytool -genkeypair -keystore "$RUNNER_TEMP/reelmaker.jks" \
-            -storepass reelmaker -keypass reelmaker -alias reelmaker \
-            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ReelMaker"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/storymaker.jks" \
+            -storepass storymaker -keypass storymaker -alias storymaker \
+            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=StoryMaker"
 
       - name: Build release APK
         env:
-          KEYSTORE_PATH: ${{ runner.temp }}/reelmaker.jks
-          KEYSTORE_PASSWORD: reelmaker
-          KEY_ALIAS: reelmaker
-          KEY_PASSWORD: reelmaker
+          KEYSTORE_PATH: ${{ runner.temp }}/storymaker.jks
+          KEYSTORE_PASSWORD: storymaker
+          KEY_ALIAS: storymaker
+          KEY_PASSWORD: storymaker
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          set -o pipefail
+          ./gradlew --no-daemon assembleRelease 2>&1 | tee build.log
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ReelMaker-apk
+          name: StoryMaker-apk
           path: app/build/outputs/apk/release/*.apk
+
+      - name: Upload build log if the build failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log

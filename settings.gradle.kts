@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ReelMaker"
+rootProject.name = "StoryMaker"
 include(":app")

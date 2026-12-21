@@ -180,7 +180,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             if (check.message.isNotEmpty()) "\n${check.message}" else ""
 
         status = ExportStatus.Running(0)
-        val t = Transformer.Builder(ctx)
+        val tb = Transformer.Builder(ctx)
             .setVideoMimeType(codec.mime)
             .setAudioMimeType("audio/mp4a-latm")
             .setEncoderFactory(encoderFactory)
@@ -200,7 +200,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     )
                 }
             })
-            .build()
+        enablePortraitEncoding(tb)
+        val t = tb.build()
         transformer = t
         t.start(composition, outFile.absolutePath)
 
@@ -212,6 +213,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     status = ExportStatus.Running(holder.progress)
                 }
                 delay(300)
+            }
+        }
+    }
+
+    /**
+     * By default Media3 encodes portrait video as landscape frames plus a rotation tag.
+     * Ask it to encode real 1080x1920 portrait frames instead. Looked up by name so the
+     * build works whichever name this Media3 version uses for the option.
+     */
+    private fun enablePortraitEncoding(b: Transformer.Builder) {
+        for (name in listOf("setPortraitEncodingEnabled", "experimentalSetEnablePortraitEncoding")) {
+            try {
+                b.javaClass.getMethod(name, java.lang.Boolean.TYPE).invoke(b, true)
+                return
+            } catch (_: Throwable) {
             }
         }
     }
@@ -242,13 +258,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Byte-for-byte copy of the verified MP4 into Movies/ReelMaker. */
+    /** Byte-for-byte copy of the verified MP4 into Movies/StoryMaker. */
     private fun saveToGallery(file: File): Uri {
         val resolver = ctx.contentResolver
         val values = ContentValues().apply {
-            put(MediaStore.Video.Media.DISPLAY_NAME, "reel_${System.currentTimeMillis()}.mp4")
+            put(MediaStore.Video.Media.DISPLAY_NAME, "story_${System.currentTimeMillis()}.mp4")
             put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-            put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/ReelMaker")
+            put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/StoryMaker")
             put(MediaStore.Video.Media.IS_PENDING, 1)
         }
         val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)

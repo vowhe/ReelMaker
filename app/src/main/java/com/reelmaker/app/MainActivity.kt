@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -73,12 +74,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { ReelTheme { App() } }
+        setContent { StoryTheme { App() } }
     }
 }
 
 @Composable
-fun ReelTheme(content: @Composable () -> Unit) {
+fun StoryTheme(content: @Composable () -> Unit) {
     val scheme = if (isSystemInDarkTheme()) {
         darkColorScheme(
             primary = Color(0xFFBBA6FF), onPrimary = Color(0xFF2A0F80),
@@ -101,7 +102,8 @@ fun ReelTheme(content: @Composable () -> Unit) {
 @Composable
 fun App(vm: MainViewModel = viewModel()) {
     var showInfo by remember { mutableStateOf(false) }
-    val pickImages = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {
+    val pickImages = // Android system Photo Picker: browse the whole gallery and albums
+    rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) {
         vm.addImages(it)
     }
     val pickMusic = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
@@ -115,7 +117,7 @@ fun App(vm: MainViewModel = viewModel()) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Reel Maker", fontWeight = FontWeight.SemiBold) },
+                title = { Text("Story Maker", fontWeight = FontWeight.SemiBold) },
                 actions = {
                     IconButton(onClick = { showInfo = true }) {
                         Icon(Icons.Filled.Info, contentDescription = "About quality and lossless")
@@ -138,7 +140,7 @@ fun App(vm: MainViewModel = viewModel()) {
                         style = MaterialTheme.typography.bodySmall
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(onClick = { pickImages.launch(arrayOf("image/*")) }, enabled = !busy) {
+                        FilledTonalButton(onClick = { pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, enabled = !busy) {
                             Icon(Icons.Filled.Add, null)
                             Text(" Add photos")
                         }
@@ -332,7 +334,7 @@ private fun ResultCard(vm: MainViewModel) {
     val context = LocalContext.current
     when (val s = vm.status) {
         is ExportStatus.Done -> Section("Export complete") {
-            Text("Saved to Movies/ReelMaker", style = MaterialTheme.typography.bodyMedium)
+            Text("Saved to Movies/StoryMaker", style = MaterialTheme.typography.bodyMedium)
             Text(s.summary, style = MaterialTheme.typography.bodySmall)
             Text("Verification", fontWeight = FontWeight.SemiBold)
             s.report.checks.forEach {
@@ -363,6 +365,10 @@ private fun ResultCard(vm: MainViewModel) {
                     context.startActivity(Intent.createChooser(i, "Share video"))
                 }) { Text("Share") }
                 TextButton(onClick = vm::resetStatus) { Text("Dismiss") }
+            }
+            // Each story gets its own photos and its own music
+            OutlinedButton(onClick = { vm.resetStatus(); vm.clearImages(); vm.clearMusic() }) {
+                Text("New story (clear photos and music)")
             }
         }
         is ExportStatus.Failed -> Section("Something went wrong") {
