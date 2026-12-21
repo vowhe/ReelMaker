@@ -1,0 +1,382 @@
+build	Set up job	﻿2026-12-21T05:46:12.2819688Z Current runner version: '2.338.2'
+build	Set up job	2026-12-21T05:46:12.2837644Z ##[group]Runner Image Provisioner
+build	Set up job	2026-12-21T05:46:12.2838313Z Hosted Compute Agent
+build	Set up job	2026-12-21T05:46:12.2838763Z Version: 20261207.648
+build	Set up job	2026-12-21T05:46:12.2839215Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+build	Set up job	2026-12-21T05:46:12.2839786Z Build Date: 2026-12-07T12:11:09Z
+build	Set up job	2026-12-21T05:46:12.2840344Z Worker ID: {e87664a8-9581-48b3-8a27-ed5a367e66fe}
+build	Set up job	2026-12-21T05:46:12.2840859Z Region: us-west-2
+build	Set up job	2026-12-21T05:46:12.2841250Z Cloud: AWS
+build	Set up job	2026-12-21T05:46:12.2841624Z ##[endgroup]
+build	Set up job	2026-12-21T05:46:12.2842479Z ##[group]Operating System
+build	Set up job	2026-12-21T05:46:12.2843235Z Ubuntu
+build	Set up job	2026-12-21T05:46:12.2843609Z 26.04.1
+build	Set up job	2026-12-21T05:46:12.2843953Z LTS
+build	Set up job	2026-12-21T05:46:12.2844340Z ##[endgroup]
+build	Set up job	2026-12-21T05:46:12.2844754Z ##[group]Runner Image
+build	Set up job	2026-12-21T05:46:12.2845176Z Image: ubuntu-26.04
+build	Set up job	2026-12-21T05:46:12.2845571Z Version: 20261214.36.1
+build	Set up job	2026-12-21T05:46:12.2846289Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+build	Set up job	2026-12-21T05:46:12.2847780Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+build	Set up job	2026-12-21T05:46:12.2848463Z ##[endgroup]
+build	Set up job	2026-12-21T05:46:12.2849280Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-12-21T05:46:12.2850983Z Contents: read
+build	Set up job	2026-12-21T05:46:12.2851393Z Metadata: read
+build	Set up job	2026-12-21T05:46:12.2851781Z Packages: read
+build	Set up job	2026-12-21T05:46:12.2852185Z ##[endgroup]
+build	Set up job	2026-12-21T05:46:12.2854067Z Secret source: Actions
+build	Set up job	2026-12-21T05:46:12.2854736Z Cache mode: write
+build	Set up job	2026-12-21T05:46:12.2855222Z Prepare workflow directory
+build	Set up job	2026-12-21T05:46:12.3080973Z Prepare all required actions
+build	Set up job	2026-12-21T05:46:12.3131767Z Getting action download info
+build	Set up job	2026-12-21T05:46:12.7966913Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build	Set up job	2026-12-21T05:46:13.9786922Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+build	Set up job	2026-12-21T05:46:14.3261493Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+build	Set up job	2026-12-21T05:46:14.9191343Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build	Set up job	2026-12-21T05:46:15.2243351Z Complete job name: build
+build	Run actions/checkout@v4	﻿2026-12-21T05:46:15.2842221Z ##[group]Run actions/checkout@v4
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2843093Z with:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2843391Z   repository: vowhe/ReelMaker
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2845956Z   token: ***
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2846218Z   ssh-strict: true
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2846512Z   ssh-user: git
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2846852Z   persist-credentials: true
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2847198Z   clean: true
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2847565Z   sparse-checkout-cone-mode: true
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2847918Z   fetch-depth: 1
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2848167Z   fetch-tags: false
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2848474Z   show-progress: true
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2848738Z   lfs: false
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2849056Z   submodules: false
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2849366Z   set-safe-directory: true
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2849722Z   allow-unsafe-pr-checkout: false
+build	Run actions/checkout@v4	2026-12-21T05:46:15.2850314Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3791452Z Syncing repository: vowhe/ReelMaker
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3794386Z ##[group]Getting Git version info
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3796764Z Working directory is '/home/runner/work/ReelMaker/ReelMaker'
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3801281Z [command]/usr/bin/git version
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3846887Z git version 2.56.1
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3885389Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3909258Z Temporarily overriding HOME='/home/runner/work/_temp/0db22b5e-a0fc-4f35-9b2b-bbf08d9d20fa' before making global git config changes
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3910593Z Adding repository directory to the temporary git global config as a safe directory
+build	Run actions/checkout@v4	2026-12-21T05:46:15.3912281Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ReelMaker/ReelMaker
+build	Run actions/checkout@v4	2026-12-21T05:46:15.4420011Z Deleting the contents of '/home/runner/work/ReelMaker/ReelMaker'
+build	Run actions/checkout@v4	2026-12-21T05:46:15.4427504Z ##[group]Initializing the repository
+build	Run actions/checkout@v4	2026-12-21T05:46:15.4430164Z [command]/usr/bin/git init /home/runner/work/ReelMaker/ReelMaker
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5839742Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5840361Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5840856Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5841244Z hint: call:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5841486Z hint:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5841860Z hint: 	git config --global init.defaultBranch <name>
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5842202Z hint:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5842678Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5843196Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5843629Z hint:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5843925Z hint: 	git branch -m <name>
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5844219Z hint:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5844554Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5873235Z Initialized empty Git repository in /home/runner/work/ReelMaker/ReelMaker/.git/
+build	Run actions/checkout@v4	2026-12-21T05:46:15.5883191Z [command]/usr/bin/git remote add origin https://github.com/vowhe/ReelMaker
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6003567Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6007556Z ##[group]Disabling automatic garbage collection
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6008165Z [command]/usr/bin/git config --local gc.auto 0
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6030730Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6031342Z ##[group]Setting up auth
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6035947Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Run actions/checkout@v4	2026-12-21T05:46:15.6058948Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Run actions/checkout@v4	2026-12-21T05:46:15.8611050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Run actions/checkout@v4	2026-12-21T05:46:15.8633560Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Run actions/checkout@v4	2026-12-21T05:46:15.8809341Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Run actions/checkout@v4	2026-12-21T05:46:15.8831474Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Run actions/checkout@v4	2026-12-21T05:46:15.8999263Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Run actions/checkout@v4	2026-12-21T05:46:15.9022949Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:15.9023612Z ##[group]Fetching the repository
+build	Run actions/checkout@v4	2026-12-21T05:46:15.9029097Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +91a9aedf34736264046cf34343ebf6979577c5c8:refs/remotes/origin/main
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3706904Z From https://github.com/vowhe/ReelMaker
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3708217Z  * [new ref]         91a9aedf34736264046cf34343ebf6979577c5c8 -> origin/main
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3711064Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3711434Z ##[group]Determining the checkout info
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3713311Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3717538Z [command]/usr/bin/git sparse-checkout disable
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3772843Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3792931Z ##[group]Checking out the ref
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3795474Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3875400Z Switched to a new branch 'main'
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3884381Z branch 'main' set up to track 'origin/main'.
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3887512Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3930504Z [command]/usr/bin/git log -1 --format=%H
+build	Run actions/checkout@v4	2026-12-21T05:46:16.3946273Z 91a9aedf34736264046cf34343ebf6979577c5c8
+build	Run actions/setup-java@v4	﻿2026-12-21T05:46:16.4153553Z ##[group]Run actions/setup-java@v4
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4153869Z with:
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4154095Z   distribution: temurin
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4154440Z   java-version: 17
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4154633Z   java-package: jdk
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4154841Z   check-latest: false
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4155053Z   server-id: github
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4155251Z   server-username: GITHUB_ACTOR
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4155494Z   server-password: GITHUB_TOKEN
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4155719Z   overwrite-settings: true
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4155932Z   job-status: success
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4157927Z   token: ***
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.4158119Z ##[endgroup]
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5337305Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5345410Z ##[group]Installed distributions
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5730746Z Resolved Java 17.0.21+2 from tool-cache
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5731275Z Setting Java 17.0.21+2 as the default
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5737023Z (node:2285) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5737845Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5739712Z Creating toolchains.xml for JDK version 17 from temurin
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5789432Z Writing to /home/runner/.m2/toolchains.xml
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5789785Z 
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5789917Z Java configuration:
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5790227Z   Distribution: temurin
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5790567Z   Version: 17.0.21+2
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5790984Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5791316Z 
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5791883Z ##[endgroup]
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5810242Z Creating settings.xml with server-id: github
+build	Run actions/setup-java@v4	2026-12-21T05:46:16.5827470Z Writing to /home/runner/.m2/settings.xml
+build	Run gradle/actions/setup-gradle@v4	﻿2026-12-21T05:46:16.6042821Z ##[group]Run gradle/actions/setup-gradle@v4
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6043156Z with:
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6043574Z   cache-disabled: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6044135Z   cache-read-only: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6044658Z   cache-write-only: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6045268Z   cache-overwrite-existing: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6045833Z   cache-cleanup: on-success
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6046135Z   gradle-home-cache-includes: caches
+build	Run gradle/actions/setup-gradle@v4	notifications
+build	Run gradle/actions/setup-gradle@v4	
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6046586Z   add-job-summary: always
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6046901Z   add-job-summary-as-pr-comment: never
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6047253Z   dependency-graph: disabled
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6047621Z   dependency-graph-report-dir: dependency-graph-reports
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6048088Z   dependency-graph-continue-on-failure: true
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6048487Z   build-scan-publish: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6048818Z   validate-wrappers: true
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6049145Z   allow-snapshot-wrappers: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6049510Z   gradle-home-cache-strict-match: false
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6049920Z   workflow-job-context: null
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6053001Z   github-token: ***
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6053246Z env:
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6053509Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6054026Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:16.6054391Z ##[endgroup]
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.5403465Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.5404281Z Preparing cache for cleanup.
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.5408618Z ##[group]Restore Gradle state from cache
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.7882208Z Gradle User Home cache not found. Will initialize empty.
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.7882928Z ##[endgroup]
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.7930188Z ##[group]All Gradle Wrapper jars are valid
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.7931205Z ✓ Found known Gradle Wrapper JAR files:
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.7943989Z   498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar
+build	Run gradle/actions/setup-gradle@v4	2026-12-21T05:46:18.7944863Z ##[endgroup]
+build	Install Android SDK packages	﻿2026-12-21T05:46:18.8021099Z ##[group]Run yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+build	Install Android SDK packages	2026-12-21T05:46:18.8021755Z ^[[36;1myes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true^[[0m
+build	Install Android SDK packages	2026-12-21T05:46:18.8022418Z ^[[36;1m"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;34.0.0"^[[0m
+build	Install Android SDK packages	2026-12-21T05:46:19.1644624Z shell: /usr/bin/bash -e {0}
+build	Install Android SDK packages	2026-12-21T05:46:19.1645002Z env:
+build	Install Android SDK packages	2026-12-21T05:46:19.1645266Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Install Android SDK packages	2026-12-21T05:46:19.1645697Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Install Android SDK packages	2026-12-21T05:46:19.1646028Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build	Install Android SDK packages	2026-12-21T05:46:19.1646296Z   GRADLE_USER_HOME: /home/runner/.gradle
+build	Install Android SDK packages	2026-12-21T05:46:19.1646556Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build	Install Android SDK packages	2026-12-21T05:46:19.1646803Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build	Install Android SDK packages	2026-12-21T05:46:19.1647155Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build	Install Android SDK packages	2026-12-21T05:46:19.1647574Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build	Install Android SDK packages	2026-12-21T05:46:19.1647837Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build	Install Android SDK packages	2026-12-21T05:46:19.1648056Z ##[endgroup]
+build	Install Android SDK packages	2026-12-21T05:46:27.6094354Z yes: standard output: Broken pipe
+build	Install Android SDK packages	2026-12-21T05:46:28.2036002Z Loading package information...                                                  
+build	Install Android SDK packages	2026-12-21T05:46:28.2636351Z Loading local repository...                                                     
+build	Install Android SDK packages	2026-12-21T05:46:28.2637120Z [                                       ] 3% Loading local repository...        
+build	Install Android SDK packages	2026-12-21T05:46:28.2720526Z [                                       ] 3% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.4724454Z [=                                      ] 3% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.5294967Z [=                                      ] 4% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.5543612Z [=                                      ] 5% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.5940542Z [==                                     ] 5% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.6323775Z [==                                     ] 6% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.6673409Z [==                                     ] 7% Fetch remote repository...         
+build	Install Android SDK packages	2026-12-21T05:46:28.6674151Z [==                                     ] 7% Computing updates...               
+build	Install Android SDK packages	2026-12-21T05:46:28.6731172Z [===                                    ] 8% Computing updates...               
+build	Install Android SDK packages	2026-12-21T05:46:28.6786476Z [===                                    ] 10% Computing updates...              
+build	Install Android SDK packages	2026-12-21T05:46:28.6787142Z [=======================================] 100% Computing updates...             
+build	Install Android SDK packages	2026-12-21T05:46:28.6793064Z 
+build	Create signing key	﻿2026-12-21T05:46:28.7017621Z ##[group]Run keytool -genkeypair -keystore "$RUNNER_TEMP/reelmaker.jks" \
+build	Create signing key	2026-12-21T05:46:28.7018038Z ^[[36;1mkeytool -genkeypair -keystore "$RUNNER_TEMP/reelmaker.jks" \^[[0m
+build	Create signing key	2026-12-21T05:46:28.7018389Z ^[[36;1m  -storepass reelmaker -keypass reelmaker -alias reelmaker \^[[0m
+build	Create signing key	2026-12-21T05:46:28.7018716Z ^[[36;1m  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ReelMaker"^[[0m
+build	Create signing key	2026-12-21T05:46:28.7047144Z shell: /usr/bin/bash -e {0}
+build	Create signing key	2026-12-21T05:46:28.7047362Z env:
+build	Create signing key	2026-12-21T05:46:28.7047601Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Create signing key	2026-12-21T05:46:28.7047964Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Create signing key	2026-12-21T05:46:28.7048267Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build	Create signing key	2026-12-21T05:46:28.7048494Z   GRADLE_USER_HOME: /home/runner/.gradle
+build	Create signing key	2026-12-21T05:46:28.7048708Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build	Create signing key	2026-12-21T05:46:28.7048940Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build	Create signing key	2026-12-21T05:46:28.7049250Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build	Create signing key	2026-12-21T05:46:28.7049644Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build	Create signing key	2026-12-21T05:46:28.7049878Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build	Create signing key	2026-12-21T05:46:28.7050072Z ##[endgroup]
+build	Create signing key	2026-12-21T05:46:29.3203909Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+build	Create signing key	2026-12-21T05:46:29.3224053Z 	for: CN=ReelMaker
+build	Build release APK	﻿2026-12-21T05:46:29.4371575Z ##[group]Run chmod +x gradlew
+build	Build release APK	2026-12-21T05:46:29.4371843Z ^[[36;1mchmod +x gradlew^[[0m
+build	Build release APK	2026-12-21T05:46:29.4372057Z ^[[36;1m./gradlew --no-daemon assembleRelease^[[0m
+build	Build release APK	2026-12-21T05:46:29.4399177Z shell: /usr/bin/bash -e {0}
+build	Build release APK	2026-12-21T05:46:29.4399406Z env:
+build	Build release APK	2026-12-21T05:46:29.4399641Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build release APK	2026-12-21T05:46:29.4400005Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build release APK	2026-12-21T05:46:29.4400303Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build	Build release APK	2026-12-21T05:46:29.4400526Z   GRADLE_USER_HOME: /home/runner/.gradle
+build	Build release APK	2026-12-21T05:46:29.4400740Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build	Build release APK	2026-12-21T05:46:29.4400961Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build	Build release APK	2026-12-21T05:46:29.4401276Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build	Build release APK	2026-12-21T05:46:29.4401629Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build	Build release APK	2026-12-21T05:46:29.4401867Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build	Build release APK	2026-12-21T05:46:29.4402122Z   KEYSTORE_PATH: /home/runner/work/_temp/reelmaker.jks
+build	Build release APK	2026-12-21T05:46:29.4402348Z   KEYSTORE_PASSWORD: reelmaker
+build	Build release APK	2026-12-21T05:46:29.4402664Z   KEY_ALIAS: reelmaker
+build	Build release APK	2026-12-21T05:46:29.4402842Z   KEY_PASSWORD: reelmaker
+build	Build release APK	2026-12-21T05:46:29.4403009Z ##[endgroup]
+build	Build release APK	2026-12-21T05:46:29.5151692Z Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+build	Build release APK	2026-12-21T05:46:30.6609987Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+build	Build release APK	2026-12-21T05:46:31.6517127Z 
+build	Build release APK	2026-12-21T05:46:31.6518113Z Welcome to Gradle 8.9!
+build	Build release APK	2026-12-21T05:46:31.6518570Z 
+build	Build release APK	2026-12-21T05:46:31.6518841Z Here are the highlights of this release:
+build	Build release APK	2026-12-21T05:46:31.6519443Z  - Enhanced Error and Warning Messages
+build	Build release APK	2026-12-21T05:46:31.6519887Z  - IDE Integration Improvements
+build	Build release APK	2026-12-21T05:46:31.6520352Z  - Daemon JVM Information
+build	Build release APK	2026-12-21T05:46:31.6520632Z 
+build	Build release APK	2026-12-21T05:46:31.6520962Z For more details see https://docs.gradle.org/8.9/release-notes.html
+build	Build release APK	2026-12-21T05:46:31.6521407Z 
+build	Build release APK	2026-12-21T05:46:31.7518001Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+build	Build release APK	2026-12-21T05:46:32.7504251Z Daemon will be stopped at the end of the build 
+build	Build release APK	2026-12-21T05:47:17.4526705Z > Task :app:preBuild UP-TO-DATE
+build	Build release APK	2026-12-21T05:47:17.4529826Z > Task :app:preReleaseBuild UP-TO-DATE
+build	Build release APK	2026-12-21T05:47:17.5504172Z > Task :app:mergeReleaseJniLibFolders
+build	Build release APK	2026-12-21T05:47:23.1552127Z > Task :app:mergeReleaseNativeLibs
+build	Build release APK	2026-12-21T05:47:23.7511641Z > Task :app:checkReleaseDuplicateClasses
+build	Build release APK	2026-12-21T05:47:23.7512033Z 
+build	Build release APK	2026-12-21T05:47:23.7512167Z > Task :app:stripReleaseDebugSymbols
+build	Build release APK	2026-12-21T05:47:23.7512980Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+build	Build release APK	2026-12-21T05:47:23.7513503Z 
+build	Build release APK	2026-12-21T05:47:23.7513650Z > Task :app:buildKotlinToolingMetadata
+build	Build release APK	2026-12-21T05:47:23.7514083Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+build	Build release APK	2026-12-21T05:47:23.7514528Z > Task :app:extractReleaseNativeSymbolTables
+build	Build release APK	2026-12-21T05:47:23.8512091Z > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+build	Build release APK	2026-12-21T05:47:23.8513674Z > Task :app:generateReleaseResValues
+build	Build release APK	2026-12-21T05:47:23.9508019Z > Task :app:checkReleaseAarMetadata
+build	Build release APK	2026-12-21T05:47:23.9510410Z > Task :app:mapReleaseSourceSetPaths
+build	Build release APK	2026-12-21T05:47:23.9510882Z > Task :app:generateReleaseResources
+build	Build release APK	2026-12-21T05:47:24.6504252Z > Task :app:packageReleaseResources
+build	Build release APK	2026-12-21T05:47:25.0503570Z > Task :app:mergeReleaseResources
+build	Build release APK	2026-12-21T05:47:26.4505661Z > Task :app:createReleaseCompatibleScreenManifests
+build	Build release APK	2026-12-21T05:47:26.4534795Z > Task :app:extractDeepLinksRelease
+build	Build release APK	2026-12-21T05:47:26.4535450Z > Task :app:parseReleaseLocalResources
+build	Build release APK	2026-12-21T05:47:26.6504262Z > Task :app:processReleaseMainManifest
+build	Build release APK	2026-12-21T05:47:26.7503747Z > Task :app:processReleaseManifest
+build	Build release APK	2026-12-21T05:47:26.7505282Z > Task :app:desugarReleaseFileDependencies
+build	Build release APK	2026-12-21T05:47:26.7506813Z > Task :app:javaPreCompileRelease
+build	Build release APK	2026-12-21T05:47:26.7507733Z > Task :app:processReleaseManifestForPackage
+build	Build release APK	2026-12-21T05:47:27.3503446Z > Task :app:mergeReleaseStartupProfile
+build	Build release APK	2026-12-21T05:47:27.5515474Z > Task :app:processReleaseResources
+build	Build release APK	2026-12-21T05:47:57.3503442Z > Task :app:mergeExtDexRelease
+build	Build release APK	2026-12-21T05:48:02.6506323Z > Task :app:mergeReleaseShaders
+build	Build release APK	2026-12-21T05:48:02.7511505Z > Task :app:mergeReleaseArtProfile
+build	Build release APK	2026-12-21T05:48:02.7561012Z > Task :app:compileReleaseShaders NO-SOURCE
+build	Build release APK	2026-12-21T05:48:02.7603705Z > Task :app:generateReleaseAssets UP-TO-DATE
+build	Build release APK	2026-12-21T05:48:02.8503721Z > Task :app:mergeReleaseAssets
+build	Build release APK	2026-12-21T05:48:02.9517122Z > Task :app:compressReleaseAssets
+build	Build release APK	2026-12-21T05:48:02.9523731Z > Task :app:extractReleaseVersionControlInfo
+build	Build release APK	2026-12-21T05:48:03.1503763Z > Task :app:collectReleaseDependencies
+build	Build release APK	2026-12-21T05:48:03.2513990Z > Task :app:sdkReleaseDependencyData
+build	Build release APK	2026-12-21T05:48:03.2526981Z > Task :app:validateSigningRelease
+build	Build release APK	2026-12-21T05:48:03.2528704Z > Task :app:writeReleaseAppMetadata
+build	Build release APK	2026-12-21T05:48:03.2563511Z > Task :app:writeReleaseSigningConfigVersions
+build	Build release APK	2026-12-21T05:48:03.2563946Z > Task :app:optimizeReleaseResources
+build	Build release APK	2026-12-21T05:48:07.6504381Z e: file:///home/runner/work/ReelMaker/ReelMaker/app/src/main/java/com/reelmaker/app/MainViewModel.kt:168:41 Unresolved reference 'EncodeCapabilities'.
+build	Build release APK	2026-12-21T05:48:07.6505102Z 
+build	Build release APK	2026-12-21T05:48:07.6534123Z e: file:///home/runner/work/ReelMaker/ReelMaker/app/src/main/java/com/reelmaker/app/MainViewModel.kt:169:37 Unresolved reference 'EncodeCapabilities'.
+build	Build release APK	2026-12-21T05:48:07.6534873Z > Task :app:compileReleaseKotlin FAILED
+build	Build release APK	2026-12-21T05:48:07.6535555Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797831995826.json
+build	Build release APK	2026-12-21T05:48:07.7501525Z 
+build	Build release APK	2026-12-21T05:48:07.7502346Z FAILURE: Build failed with an exception.
+build	Build release APK	2026-12-21T05:48:07.7504124Z 
+build	Build release APK	2026-12-21T05:48:07.7504587Z * What went wrong:
+build	Build release APK	2026-12-21T05:48:07.7504946Z Execution failed for task ':app:compileReleaseKotlin'.
+build	Build release APK	2026-12-21T05:48:07.7505828Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build release APK	2026-12-21T05:48:07.7513715Z    > Compilation error. See log for more details
+build	Build release APK	2026-12-21T05:48:07.7514098Z 
+build	Build release APK	2026-12-21T05:48:07.7514321Z * Try:
+build	Build release APK	2026-12-21T05:48:07.7514776Z > Run with --stacktrace option to get the stack trace.
+build	Build release APK	2026-12-21T05:48:07.7515315Z > Run with --info or --debug option to get more log output.
+build	Build release APK	2026-12-21T05:48:07.7516573Z > Run with --scan to get full insights.
+build	Build release APK	2026-12-21T05:48:07.7516911Z 35 actionable tasks: 35 executed
+build	Build release APK	2026-12-21T05:48:07.7517367Z > Get more help at https://help.gradle.org.
+build	Build release APK	2026-12-21T05:48:07.7517692Z 
+build	Build release APK	2026-12-21T05:48:07.7517882Z BUILD FAILED in 1m 38s
+build	Build release APK	2026-12-21T05:48:08.1369257Z ##[error]Process completed with exit code 1.
+build	Post Run gradle/actions/setup-gradle@v4	﻿2026-12-21T05:48:08.1508918Z Post job cleanup.
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.3267078Z In post-action step
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.3275410Z ##[group]Stopping Gradle daemons
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.3275917Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-8.9-bin/90cnw93cvbtalezasaz0blq0a/gradle-8.9
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.3286109Z [command]/home/runner/.gradle/wrapper/dists/gradle-8.9-bin/90cnw93cvbtalezasaz0blq0a/gradle-8.9/bin/gradle --stop
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.8188310Z No Gradle daemons are running.
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.8249760Z ##[endgroup]
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.8250608Z Not performing cache-cleanup due to build failure
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.8251392Z ##[group]Caching Gradle state
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.8466054Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:08.8493737Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:09.5042373Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:09.5175265Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:09.5223797Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:09.6945453Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.0166092Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.2658054Z Sent 71905 of 71905 (100.0%), 0.1 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.3585627Z Sent 111720 of 111720 (100.0%), 0.2 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.4149562Z Sent 110433 of 110433 (100.0%), 0.2 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.5851748Z Saved cache entry with key gradle-instrumented-jars-v1-5097687f5e544e990b63b4f224dc7144 from /home/runner/.gradle/caches/jars-*/*/ in 1089ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.6406788Z Saved cache entry with key gradle-groovy-dsl-v1-d64978a2a5ed826191cf601cc5e1acda from /home/runner/.gradle/caches/*/groovy-dsl/*/ in 1129ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.6657519Z Saved cache entry with key gradle-kotlin-dsl-v1-6358912d5be4a68ff16666a7331b006c from /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 1159ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.6703493Z Sent 11468800 of 39619897 (28.9%), 10.9 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:10.6763937Z Sent 1222461 of 135440189 (0.9%), 1.2 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:11.3857030Z Sent 39619897 of 39619897 (100.0%), 22.0 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:11.5371146Z Sent 0 of 208275638 (0.0%), 0.0 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:11.6679278Z Saved cache entry with key gradle-generated-gradle-jars-v1-26cfecc158c44513d188405a5d2d0d9c from /home/runner/.gradle/caches/8.9/generated-gradle-jars/gradle-api-8.9.jar in 2834ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:11.6817280Z Sent 1222461 of 135440189 (0.9%), 0.6 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:12.2168301Z Sent 135440189 of 135440189 (100.0%), 50.8 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:12.4763173Z Saved cache entry with key gradle-wrapper-zips-v1-df6ecc383658ce44d9cbac4d1bfd12bf from /home/runner/.gradle/wrapper/dists/gradle-8.9-bin/90cnw93cvbtalezasaz0blq0a in 3642ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:12.5370498Z Sent 6949046 of 208275638 (3.3%), 3.3 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:12.5776906Z Sent 0 of 166495675 (0.0%), 0.0 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:12.9952956Z Sent 208275638 of 208275638 (100.0%), 80.8 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:13.2843615Z Saved cache entry with key gradle-dependencies-v1-92f4d27b69e00ae0abc11bff59aed037 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 3796ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:13.5776897Z Sent 32277947 of 166495675 (19.4%), 15.4 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:13.9509295Z Sent 166495675 of 166495675 (100.0%), 66.9 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:14.2461799Z Saved cache entry with key gradle-transforms-v1-8417ab1241be8d3823c16505a9a939ad from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 4489ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:14.4197125Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReelMaker/ReelMaker --files-from manifest.txt --use-compress-program zstdmt
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:15.4782287Z Sent 540918 of 540918 (100.0%), 0.7 MBs/sec
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:15.7429929Z Saved cache entry with key gradle-home-v1|Linux-X64|build[620c74083efa5b88ef904c2356f72d31]-91a9aedf34736264046cf34343ebf6979577c5c8 from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1332ms
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:15.7431212Z ##[endgroup]
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:15.7437386Z Generating Job Summary
+build	Post Run gradle/actions/setup-gradle@v4	2026-12-21T05:48:15.7447585Z Completed post-action step
+build	Post Run actions/setup-java@v4	﻿2026-12-21T05:48:15.7630570Z Post job cleanup.
+build	Post Run actions/setup-java@v4	2026-12-21T05:48:15.8701552Z (node:2887) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Post Run actions/setup-java@v4	2026-12-21T05:48:15.8702410Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Post Run actions/checkout@v4	﻿2026-12-21T05:48:15.8866008Z Post job cleanup.
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9513921Z [command]/usr/bin/git version
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9544915Z git version 2.56.1
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9574434Z Temporarily overriding HOME='/home/runner/work/_temp/1d97b98f-cc31-4273-a37a-b9f14c260e19' before making global git config changes
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9575308Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9578833Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ReelMaker/ReelMaker
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9609364Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9635897Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9831920Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9847576Z http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9855144Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-12-21T05:48:15.9883905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Run actions/checkout@v4	2026-12-21T05:48:16.0068078Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Run actions/checkout@v4	2026-12-21T05:48:16.0089223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-12-21T05:48:16.0366543Z Cleaning up orphan processes
+build	Complete job	2026-12-21T05:48:16.0609548Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

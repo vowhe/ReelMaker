@@ -165,8 +165,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val settings = VideoEncoderSettings.Builder()
             .setBitrate(check.bitrateBps)
             .setBitrateMode(
-                if (cbr) MediaCodecInfo.EncodeCapabilities.BITRATE_MODE_CBR
-                else MediaCodecInfo.EncodeCapabilities.BITRATE_MODE_VBR
+                if (cbr) MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR
+                else MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR
             )
             .build()
         val encoderFactory = DefaultEncoderFactory.Builder(ctx)
