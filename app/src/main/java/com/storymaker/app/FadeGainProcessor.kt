@@ -53,12 +53,17 @@ class FadeGainProcessor(
         out.flip()
     }
 
-    private fun gain(tUs: Double): Double {
+    private fun gain(tUs: Double): Double = FadeMath.gain(tUs, volume, fadeInUs, fadeOutUs, totalUs)
+}
+
+/** Volume + fade curve shared by the exporter and the live preview. Times are in the same unit. */
+object FadeMath {
+    fun gain(t: Double, volume: Float, fadeIn: Long, fadeOut: Long, total: Long): Double {
         var g = volume.toDouble()
-        if (fadeInUs > 0 && tUs < fadeInUs) g *= tUs / fadeInUs
-        if (fadeOutUs > 0 && totalUs > 0) {
-            val left = totalUs - tUs
-            if (left < fadeOutUs) g *= left.coerceAtLeast(0.0) / fadeOutUs
+        if (fadeIn > 0 && t < fadeIn) g *= t / fadeIn
+        if (fadeOut > 0 && total > 0) {
+            val left = total - t
+            if (left < fadeOut) g *= left.coerceAtLeast(0.0) / fadeOut
         }
         return g
     }

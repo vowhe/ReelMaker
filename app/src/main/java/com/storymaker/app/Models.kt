@@ -63,7 +63,8 @@ data class StorySettings(
     val fpsText: String = "30",
     val bitrateText: String = "50",
     val cbr: Boolean = false,
-    val defaultFit: FitMode = FitMode.FILL
+    val defaultFit: FitMode = FitMode.FILL,
+    val preferHardware: Boolean = false
 )
 
 data class ProjectSummary(val id: String, val updatedAt: Long, val photoCount: Int, val coverPath: String?)
@@ -80,7 +81,9 @@ data class Expected(
     val height: Int,
     val fps: Int,
     val durationUs: Long,
-    val hasAudio: Boolean
+    val hasAudio: Boolean,
+    /** true: frames stored upright at width x height. false: stored sideways + rotation tag. */
+    val nativePortrait: Boolean = true
 )
 
 sealed interface ExportStatus {
@@ -90,4 +93,16 @@ sealed interface ExportStatus {
     data object Verifying : ExportStatus
     data class Done(val report: VerifyReport, val uri: Uri, val summary: String) : ExportStatus
     data class Failed(val message: String) : ExportStatus
+}
+
+/** Zoom / pan maths shared by the exporter and the live preview, so both move identically. */
+object MotionMath {
+    /** Returns (zoom, shiftX) where shiftX is in -1..1 frame-half units; p is progress 0..1 through the photo. */
+    fun zoomAndShift(motion: Motion, amount: Float, p: Float): Pair<Float, Float> = when (motion) {
+        Motion.ZOOM_IN -> (1f + amount * p) to 0f
+        Motion.ZOOM_OUT -> (1f + amount * (1f - p)) to 0f
+        Motion.PAN_RIGHT -> (1f + amount) to (amount * (1f - 2f * p))
+        Motion.PAN_LEFT -> (1f + amount) to (amount * (2f * p - 1f))
+        Motion.STATIC -> 1f to 0f
+    }
 }

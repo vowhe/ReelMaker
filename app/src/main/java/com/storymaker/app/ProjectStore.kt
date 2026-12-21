@@ -128,6 +128,7 @@ object ProjectJson {
         st.put("bitrate", s.bitrateText)
         st.put("cbr", s.cbr)
         st.put("defaultFit", s.defaultFit.name)
+        st.put("preferHw", s.preferHardware)
         o.put("settings", st)
         return o.toString()
     }
@@ -184,7 +185,8 @@ object ProjectJson {
             fpsText = st.optString("fps", d.fpsText),
             bitrateText = st.optString("bitrate", d.bitrateText),
             cbr = st.optBoolean("cbr", d.cbr),
-            defaultFit = enumOr(st.optString("defaultFit"), d.defaultFit)
+            defaultFit = enumOr(st.optString("defaultFit"), d.defaultFit),
+            preferHardware = st.optBoolean("preferHw", d.preferHardware)
         )
         return ProjectData(
             id = o.optString("id"),

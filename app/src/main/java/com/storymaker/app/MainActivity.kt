@@ -70,6 +70,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -135,7 +136,7 @@ fun App(vm: MainViewModel = viewModel()) {
 
     val busy = vm.isBusy()
     val view = LocalView.current
-    SideEffect { view.keepScreenOn = busy }
+    SideEffect { view.keepScreenOn = busy || vm.previewPlaying || vm.auditionPlaying }
 
     Scaffold(
         topBar = {
@@ -271,9 +272,10 @@ fun App(vm: MainViewModel = viewModel()) {
 
 @Composable
 private fun PreviewCard(vm: MainViewModel) {
-    val photo = vm.images.getOrNull(vm.selected)
     val outSize = vm.outputSize() ?: (1080 to 1920)
     val aspect = outSize.first.toFloat() / outSize.second.toFloat()
+    val (idx, progress) = if (vm.previewActive) vm.photoAt(vm.previewTimeMs) else (vm.selected to 0f)
+    val photo = vm.images.getOrNull(idx)
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
 
     LaunchedEffect(photo, aspect) {
@@ -284,6 +286,11 @@ private fun PreviewCard(vm: MainViewModel) {
         }
     }
 
+    val playing = vm.previewActive
+    val (zoom, shift) = if (playing) MotionMath.zoomAndShift(vm.settings.motion, vm.settings.intensity, progress)
+    else (1f to 0f)
+    val total = vm.storyTotalMs()
+
     Section("Preview") {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Box(
@@ -292,16 +299,18 @@ private fun PreviewCard(vm: MainViewModel) {
                     .aspectRatio(aspect)
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color.Black)
-                    .pointerInput(photo?.id) {
-                        detectTransformGestures { _, pan, zoomChange, _ ->
-                            val w = size.width.toFloat().coerceAtLeast(1f)
-                            val h = size.height.toFloat().coerceAtLeast(1f)
-                            vm.updatePhoto(vm.selected) {
-                                it.copy(
-                                    offX = (it.offX + pan.x / w).coerceIn(-1f, 1f),
-                                    offY = (it.offY + pan.y / h).coerceIn(-1f, 1f),
-                                    zoom = (it.zoom * zoomChange).coerceIn(1f, 5f)
-                                )
+                    .pointerInput(photo?.id, playing) {
+                        if (!playing) {
+                            detectTransformGestures { _, pan, zoomChange, _ ->
+                                val w = size.width.toFloat().coerceAtLeast(1f)
+                                val h = size.height.toFloat().coerceAtLeast(1f)
+                                vm.updatePhoto(vm.selected) {
+                                    it.copy(
+                                        offX = (it.offX + pan.x / w).coerceIn(-1f, 1f),
+                                        offY = (it.offY + pan.y / h).coerceIn(-1f, 1f),
+                                        zoom = (it.zoom * zoomChange).coerceIn(1f, 5f)
+                                    )
+                                }
                             }
                         }
                     },
@@ -313,16 +322,40 @@ private fun PreviewCard(vm: MainViewModel) {
                         bitmap = bmp.asImageBitmap(),
                         contentDescription = "Story preview",
                         contentScale = ContentScale.FillBounds,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                scaleX = zoom
+                                scaleY = zoom
+                                translationX = shift * size.width / 2f
+                            }
                     )
                 } else {
                     Text("Add photos to see the preview", color = Color.White, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
+
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = vm::toggleStoryPreview,
+                enabled = vm.images.isNotEmpty() && !vm.isBusy()
+            ) { Text(if (vm.previewPlaying) "Pause" else "Play preview") }
+            if (vm.previewActive) {
+                OutlinedButton(onClick = vm::stopStoryPreview) { Text("Stop") }
+            }
+            Text("${formatDuration(vm.previewTimeMs)} / ${formatDuration(total)}", style = MaterialTheme.typography.bodyMedium)
+        }
+        if (vm.images.isNotEmpty() && total > 0) {
+            Slider(
+                value = vm.previewTimeMs.toFloat().coerceIn(0f, total.toFloat()),
+                onValueChange = { v -> vm.seekStory(v.toLong()) },
+                valueRange = 0f..total.toFloat()
+            )
+        }
         Text(
-            "Output ${outSize.first} × ${outSize.second}. Drag to move, pinch to zoom. " +
-                "Zoom/pan motion is applied on export and is not shown here.",
+            "Output ${outSize.first} × ${outSize.second}. Play preview runs the whole story with your music, " +
+                "zoom/pan and fades. When stopped, drag the picture to move it and pinch to zoom.",
             style = MaterialTheme.typography.bodySmall
         )
     }
@@ -393,6 +426,25 @@ private fun MusicEditor(vm: MainViewModel, m: MusicItem, busy: Boolean, onChange
         OutlinedButton(onClick = onChange, enabled = !busy) { Text("Change") }
         TextButton(onClick = vm::clearMusic, enabled = !busy) { Text("Remove") }
     }
+
+    Label("Listen and choose where the song starts")
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = vm::toggleAudition, enabled = !busy) { Text(if (vm.auditionPlaying) "Pause" else "Listen") }
+        Text(
+            "${formatDuration(vm.auditionPosMs)} / ${formatDuration(m.durationMs)}",
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+    if (m.durationMs > 0) {
+        Slider(
+            value = vm.auditionPosMs.toFloat().coerceIn(0f, m.durationMs.toFloat()),
+            onValueChange = { v -> vm.seekAudition(v.toLong()) },
+            valueRange = 0f..m.durationMs.toFloat()
+        )
+    }
+    FilledTonalButton(onClick = vm::setStartFromAudition, enabled = !busy && m.durationMs > 0) {
+        Text("Start the song here (${formatDuration(vm.auditionPosMs)})")
+    }
     if (m.durationMs > 2000) {
         LabeledSlider("Start at ${formatDuration(m.startMs)}", m.startMs.toFloat(), 0f..(m.durationMs - 1000L).toFloat()) { v ->
             vm.updateMusic { it.copy(startMs = v.toLong()) }
@@ -403,7 +455,7 @@ private fun MusicEditor(vm: MainViewModel, m: MusicItem, busy: Boolean, onChange
             vm.updateMusic { it.copy(lengthMs = v.toLong()) }
         }
     }
-    LabeledSlider("Volume ${(m.volume * 100).roundToInt()}%", m.volume, 0f..1.5f) { v -> vm.updateMusic { it.copy(volume = v) } }
+    LabeledSlider("Volume ${(m.volume * 100).roundToInt()}%", m.volume, 0f..1f) { v -> vm.updateMusic { it.copy(volume = v) } }
     LabeledSlider("Fade in %.1f s".format(m.fadeInMs / 1000f), m.fadeInMs.toFloat(), 0f..5000f) { v ->
         vm.updateMusic { it.copy(fadeInMs = v.toLong()) }
     }
@@ -503,6 +555,16 @@ private fun OutputCard(vm: MainViewModel) {
             Switch(checked = s.cbr, onCheckedChange = { on -> vm.setSettings { it.copy(cbr = on) } })
             Text("  Constant bitrate (default is variable)", style = MaterialTheme.typography.bodyMedium)
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(checked = s.preferHardware, onCheckedChange = { on -> vm.setSettings { it.copy(preferHardware = on) } })
+            Text("  Prefer hardware encoder (faster)", style = MaterialTheme.typography.bodyMedium)
+        }
+        Text(
+            "Off: true 1080×1920 portrait frames. If your phone's hardware encoder can't do portrait, the slower " +
+                "software encoder is used. On: faster, but the video may be stored sideways with a rotation tag " +
+                "(it still plays and uploads as portrait).",
+            style = MaterialTheme.typography.bodySmall
+        )
         Text(
             "Instagram re-encodes every upload, so 1080×1920 at 30 fps is usually enough.",
             style = MaterialTheme.typography.bodySmall
@@ -661,7 +723,7 @@ private fun QualityDialog(onDismiss: () -> Unit) {
                 Text("What the app does to keep quality as high as possible:")
                 Text("• Each photo is rendered once, directly at the output size, and stored as a lossless PNG before encoding.")
                 Text("• Default bitrate is 50 Mbps, limited only by your phone's encoder. The encoder is never silently downgraded.")
-                Text("• Portrait video is encoded as real portrait frames (1080×1920), not sideways frames with a rotation tag.")
+                Text("• Portrait video is encoded as real 1080×1920 frames. If your phone's hardware encoder can't do portrait, the software encoder is used.")
                 Text("What cannot be avoided:")
                 Text("• Converting photo colors (RGB) to video colors (YUV 4:2:0) discards some color detail.")
                 Text("• Zoom, pan and blurred backgrounds involve resampling.")

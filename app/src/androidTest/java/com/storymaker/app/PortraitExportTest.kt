@@ -76,13 +76,15 @@ class PortraitExportTest {
             out.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
             FrameSpec(out, 1_000_000L)
         }
+        val plan = EncoderInfo.plan("video/avc", "H.264", w, h, 30, 8_000_000L, preferHardware = false)
+        assertTrue("no usable encoder: ${plan.message}", plan.ok)
         val comp = ExportBuilder.build(frames, music, BuildParams(w, h, 30, Motion.STATIC, 0.1f))
         val outFile = File(ctx.cacheDir, "story_test_${System.nanoTime()}.mp4")
         val latch = CountDownLatch(1)
         var failure: Throwable? = null
         Handler(Looper.getMainLooper()).post {
             try {
-                val t = ExportBuilder.createTransformer(ctx, Codec.H264, 8_000_000, false, object : Transformer.Listener {
+                val t = ExportBuilder.createTransformer(ctx, Codec.H264, plan, false, object : Transformer.Listener {
                     override fun onCompleted(composition: Composition, exportResult: ExportResult) = latch.countDown()
                     override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
                         failure = exportException
@@ -97,7 +99,7 @@ class PortraitExportTest {
         }
         assertTrue("export timed out", latch.await(240, TimeUnit.SECONDS))
         failure?.let { throw AssertionError("export failed: $it", it) }
-        return outFile to Expected("video/avc", w, h, 30, 3_000_000L, music != null)
+        return outFile to Expected("video/avc", w, h, 30, 3_000_000L, music != null, plan.nativePortrait)
     }
 
     @Test

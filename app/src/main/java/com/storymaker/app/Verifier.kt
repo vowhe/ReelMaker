@@ -41,27 +41,34 @@ object Verifier {
             val mime = vf.getString(MediaFormat.KEY_MIME) ?: ""
             checks += Check("Codec", mime.equals(e.mime, true), "$mime (wanted ${e.mime})", true)
 
-            // Real stored pixel size of the video stream.
+            // Real stored pixel size of the video stream and its rotation tag.
             val storedW = vf.getInteger(MediaFormat.KEY_WIDTH)
             val storedH = vf.getInteger(MediaFormat.KEY_HEIGHT)
             val rotation = if (vf.containsKey(MediaFormat.KEY_ROTATION)) vf.getInteger(MediaFormat.KEY_ROTATION) else 0
+            val sideways = !e.nativePortrait && e.height > e.width
+            val wantStoredW = if (sideways) e.height else e.width
+            val wantStoredH = if (sideways) e.width else e.height
             checks += Check(
                 "Stored size",
-                storedW == e.width && storedH == e.height,
-                "${storedW}x$storedH (wanted ${e.width}x${e.height})",
+                storedW == wantStoredW && storedH == wantStoredH,
+                "${storedW}x$storedH (wanted ${wantStoredW}x$wantStoredH)",
                 true
             )
+            val rotationOk = if (sideways) (rotation == 90 || rotation == 270) else rotation == 0
             checks += Check(
-                "No rotation tag",
-                rotation == 0,
-                if (rotation == 0) "Frames are stored upright" else "Rotation tag $rotation° found",
+                "Rotation tag",
+                rotationOk,
+                if (rotation == 0) "None: frames are stored upright" else "Rotation tag $rotation°",
                 true
             )
+            val swap = rotation == 90 || rotation == 270
+            val shownW = if (swap) storedH else storedW
+            val shownH = if (swap) storedW else storedH
             val wantPortrait = e.height > e.width
             checks += Check(
                 "Orientation",
-                if (e.height == e.width) storedW == storedH else (storedH > storedW) == wantPortrait,
-                if (storedH > storedW) "Portrait" else if (storedH == storedW) "Square" else "Landscape",
+                if (e.height == e.width) shownW == shownH else (shownH > shownW) == wantPortrait,
+                "Plays as ${shownW}x$shownH " + (if (shownH > shownW) "(portrait)" else if (shownH == shownW) "(square)" else "(landscape)"),
                 true
             )
 

@@ -16,8 +16,10 @@ import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
+import androidx.media3.transformer.EncoderSelector
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
+import com.google.common.collect.ImmutableList
 import java.io.File
 import kotlin.math.min
 
@@ -36,21 +38,7 @@ class KenBurns(
     override fun getMatrix(presentationTimeUs: Long): Matrix {
         if (baseUs == Long.MIN_VALUE) baseUs = presentationTimeUs
         val p = ((presentationTimeUs - baseUs).toFloat() / durationUs.toFloat()).coerceIn(0f, 1f)
-        var zoom = 1f
-        var tx = 0f
-        when (motion) {
-            Motion.ZOOM_IN -> zoom = 1f + amount * p
-            Motion.ZOOM_OUT -> zoom = 1f + amount * (1f - p)
-            Motion.PAN_RIGHT -> {
-                zoom = 1f + amount
-                tx = (zoom - 1f) * (1f - 2f * p)
-            }
-            Motion.PAN_LEFT -> {
-                zoom = 1f + amount
-                tx = (zoom - 1f) * (2f * p - 1f)
-            }
-            Motion.STATIC -> Unit
-        }
+        val (zoom, tx) = MotionMath.zoomAndShift(motion, amount, p)
         val m = Matrix()
         m.setScale(zoom, zoom)
         m.postTranslate(tx, 0f)
@@ -124,32 +112,37 @@ object ExportBuilder {
     }
 
     /**
-     * Portrait encoding is switched on: without it Media3 encodes portrait video as landscape
-     * frames (for example 1920x1080) plus a rotation tag, which is what produced the 1280x720 files.
+     * Uses the encoder chosen by [EncoderInfo.plan] (one that really supports the requested size)
+     * and stores portrait frames upright when the plan says so. Without this Media3 encodes portrait
+     * video as sideways landscape frames plus a rotation tag, and its default encoder choice can
+     * pick a hardware encoder that rejects 1080x1920.
      */
     fun createTransformer(
         ctx: Context,
         codec: Codec,
-        bitrateBps: Int,
+        plan: EncoderPlan,
         cbr: Boolean,
         listener: Transformer.Listener
     ): Transformer {
         val settings = VideoEncoderSettings.Builder()
-            .setBitrate(bitrateBps)
+            .setBitrate(plan.bitrateBps)
             .setBitrateMode(
                 if (cbr) MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR
                 else MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR
             )
             .build()
-        val encoderFactory = DefaultEncoderFactory.Builder(ctx)
+        val factoryBuilder = DefaultEncoderFactory.Builder(ctx)
             .setRequestedVideoEncoderSettings(settings)
             .setEnableFallback(false) // never silently change codec or settings
-            .build()
+        val info = plan.info
+        if (info != null) {
+            factoryBuilder.setVideoEncoderSelector(EncoderSelector { ImmutableList.of(info) })
+        }
         return Transformer.Builder(ctx)
             .setVideoMimeType(codec.mime)
             .setAudioMimeType("audio/mp4a-latm")
-            .setEncoderFactory(encoderFactory)
-            .setPortraitEncodingEnabled(true)
+            .setEncoderFactory(factoryBuilder.build())
+            .setPortraitEncodingEnabled(plan.nativePortrait)
             .addListener(listener)
             .build()
     }
