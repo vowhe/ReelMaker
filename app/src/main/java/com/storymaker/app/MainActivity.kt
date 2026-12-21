@@ -403,7 +403,7 @@ private fun PhotoEditor(vm: MainViewModel, busy: Boolean) {
         }
         if (custom) {
             val d = p.durationSec ?: vm.settings.durationAll
-            LabeledSlider("This photo: %.1f s".format(d), d, 0.5f..15f) { v ->
+            LabeledSlider("This photo: %.1f s".format(d), d, 0.5f..60f) { v ->
                 vm.updatePhoto(i) { it.copy(durationSec = (v * 2f).roundToInt() / 2f) }
             }
             OutlinedButton(onClick = { vm.applyDurationToAll(d) }, enabled = !busy) { Text("Use this duration for all") }
@@ -484,7 +484,7 @@ private fun VideoCard(vm: MainViewModel) {
         Slider(
             value = s.durationAll,
             onValueChange = { v -> vm.setSettings { it.copy(durationAll = (v * 2f).roundToInt() / 2f) } },
-            valueRange = 0.5f..15f,
+            valueRange = 0.5f..60f,
             enabled = !matching
         )
         if (vm.music != null && (vm.music?.durationMs ?: 0L) > 0) {
