@@ -57,6 +57,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var status by mutableStateOf<ExportStatus>(ExportStatus.Idle)
         private set
+    var notice by mutableStateOf<String?>(null)
+        private set
 
     // Live preview of the whole story (photos + motion + music) and the song audition.
     var previewActive by mutableStateOf(false)
@@ -498,6 +500,68 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (previewPlaying) runPreviewLoop(previewTimeMs)
     }
 
+    // ---------- Lossless frames + encoder hint ----------
+
+    fun dismissNotice() {
+        notice = null
+    }
+
+    /** Saves the exact story frames (what the encoder is given) as lossless PNG images. */
+    fun saveLosslessFrames() {
+        if (images.isEmpty() || isBusy()) return
+        val (w, h) = outputSize() ?: run { notice = "Enter a valid custom size first."; return }
+        val photos = images
+        viewModelScope.launch {
+            notice = "Saving lossless PNG frames…"
+            val saved = withContext(Dispatchers.IO) {
+                var count = 0
+                val stamp = System.currentTimeMillis()
+                photos.forEachIndexed { i, p ->
+                    val src = FrameRenderer.decode(File(p.path), 4096)
+                    val bmp = FrameRenderer.render(src, w, h, p.fit, p.zoom, p.offX, p.offY)
+                    src.recycle()
+                    val values = ContentValues().apply {
+                        put(MediaStore.Images.Media.DISPLAY_NAME, "story_frame_${stamp}_${i + 1}.png")
+                        put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/StoryMaker")
+                        put(MediaStore.Images.Media.IS_PENDING, 1)
+                    }
+                    val resolver = ctx.contentResolver
+                    val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                    if (uri != null) {
+                        resolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                        values.clear()
+                        values.put(MediaStore.Images.Media.IS_PENDING, 0)
+                        resolver.update(uri, values, null, null)
+                        count++
+                    }
+                    bmp.recycle()
+                }
+                count
+            }
+            notice = "Saved $saved lossless PNG frame(s) to Pictures/StoryMaker."
+        }
+    }
+
+    /** Explains when the chosen codec forces the slower software encoder, and what to try instead. */
+    fun encoderHint(): String? {
+        val s = settings
+        val (w, h) = outputSize() ?: return null
+        val fps = s.fpsText.toIntOrNull() ?: return null
+        val bps = (s.bitrateText.toIntOrNull() ?: return null) * 1_000_000L
+        val plan = EncoderInfo.plan(s.codec.mime, s.codec.label, w, h, fps, bps, s.preferHardware)
+        val info = plan.info
+        if (!plan.ok || info == null || !info.isSoftwareOnly) return null
+        val other = if (s.codec == Codec.H264) Codec.H265 else Codec.H264
+        val alt = EncoderInfo.plan(other.mime, other.label, w, h, fps, bps, s.preferHardware)
+        val altInfo = alt.info
+        val altGood = alt.ok && alt.nativePortrait && altInfo != null && !altInfo.isSoftwareOnly
+        return "${s.codec.label} at ${w}x$h uses the software encoder on this phone: slower and capped at " +
+            "${plan.bitrateBps / 1_000_000} Mbps, so fine detail can soften." +
+            if (altGood) " ${other.label} can use the hardware encoder here at true portrait size (up to " +
+                "${alt.bitrateBps / 1_000_000} Mbps). Choose it for the best quality." else ""
+    }
+
     // ---------- Export ----------
 
     fun resetStatus() {
@@ -539,11 +603,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 status = ExportStatus.Preparing(0, photos.size)
                 // Render every photo to its final story frame (lossless PNG at the exact output size).
+                val cropNotes = mutableListOf<String>()
                 val frames = withContext(Dispatchers.Default) {
                     dir.mkdirs()
                     photos.mapIndexed { i, p ->
                         ensureActive()
                         val src = FrameRenderer.decode(File(p.path), 4096)
+                        val shown = FrameRenderer.visibleFraction(src.width, src.height, w, h, p.fit, p.zoom)
+                        cropNotes += if (shown >= 0.995f) "Photo ${i + 1}: the whole photo is visible."
+                        else "Photo ${i + 1}: %d%% of the photo is cropped out of the frame.".format(Math.round((1f - shown) * 100f))
                         val bmp = FrameRenderer.render(src, w, h, p.fit, p.zoom, p.offX, p.offY)
                         src.recycle()
                         val f = File(dir, "f$i.png")
@@ -557,8 +625,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 val composition = ExportBuilder.build(frames, m, BuildParams(w, h, fps, s.motion, s.intensity))
                 val listener = object : Transformer.Listener {
                     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                        dir.deleteRecursively()
-                        finish(outFile, expected, summary)
+                        finish(outFile, expected, summary + "\n" + cropNotes.joinToString("\n"), frames, durations, dir)
                     }
 
                     override fun onError(
@@ -607,11 +674,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         status = ExportStatus.Idle
     }
 
-    private fun finish(file: File, expected: Expected, summary: String) {
+    private fun finish(
+        file: File,
+        expected: Expected,
+        summary: String,
+        frames: List<FrameSpec>,
+        durationsUs: List<Long>,
+        frameDir: File
+    ) {
         viewModelScope.launch {
             status = ExportStatus.Verifying
             try {
-                val report = withContext(Dispatchers.IO) { Verifier.verify(file, expected) }
+                val base = withContext(Dispatchers.IO) { Verifier.verify(file, expected) }
+                // Compare what the encoder was given (lossless PNG) with what the finished MP4 decodes to.
+                val fidelity = withContext(Dispatchers.IO) {
+                    var start = 0L
+                    frames.take(6).mapIndexedNotNull { i, fr ->
+                        val mid = start + durationsUs[i] / 2
+                        start += durationsUs[i]
+                        Fidelity.measure(file, fr.file, mid)?.let { Fidelity.describe(i + 1, it) }
+                    }
+                }
+                val report = VerifyReport(base.checks + fidelity)
                 if (!report.passed) {
                     file.delete()
                     val bad = report.checks.filter { it.hard && !it.ok }
@@ -624,6 +708,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 status = ExportStatus.Done(report, uri, summary)
             } catch (t: Throwable) {
                 status = ExportStatus.Failed("Could not save the video: ${t.message}")
+            } finally {
+                frameDir.deleteRecursively()
             }
         }
     }

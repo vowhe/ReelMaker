@@ -565,10 +565,31 @@ private fun OutputCard(vm: MainViewModel) {
                 "(it still plays and uploads as portrait).",
             style = MaterialTheme.typography.bodySmall
         )
+        val hint = remember(s.codec, s.customRes, s.widthText, s.heightText, s.fpsText, s.bitrateText, s.preferHardware) {
+            vm.encoderHint()
+        }
+        if (hint != null) {
+            Text(hint, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall)
+        }
         Text(
             "Instagram re-encodes every upload, so 1080×1920 at 30 fps is usually enough.",
             style = MaterialTheme.typography.bodySmall
         )
+
+        Label("Absolutely lossless frames")
+        Text(
+            "H.264/H.265 video is always lossy. The frames below are exactly what the encoder is given, " +
+                "saved as lossless PNG images, so you can compare them with your photos pixel for pixel.",
+            style = MaterialTheme.typography.bodySmall
+        )
+        OutlinedButton(onClick = vm::saveLosslessFrames, enabled = vm.images.isNotEmpty() && !vm.isBusy()) {
+            Text("Save lossless PNG frames")
+        }
+        val note = vm.notice
+        if (note != null) {
+            Text(note, style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = vm::dismissNotice) { Text("OK") }
+        }
     }
 }
 
@@ -718,7 +739,12 @@ private fun QualityDialog(onDismiss: () -> Unit) {
                 Text("Your original photos are never modified. A byte-for-byte copy is kept inside the project so it can be reopened.")
                 Text(
                     "H.264 and H.265 are lossy codecs. Even at very high bitrates the video is NOT " +
-                        "mathematically lossless, and this app does not claim it is."
+                        "mathematically lossless, and this app does not claim it is. No Android app can make it so."
+                )
+                Text(
+                    "After every export the app decodes the finished MP4 and compares it with the exact frame " +
+                        "it gave the encoder (shown as dB: 45+ is visually identical). It also tells you how much " +
+                        "of each photo was cropped out. \"Save lossless PNG frames\" gives you the exact frames with no loss at all."
                 )
                 Text("What the app does to keep quality as high as possible:")
                 Text("• Each photo is rendered once, directly at the output size, and stored as a lossless PNG before encoding.")

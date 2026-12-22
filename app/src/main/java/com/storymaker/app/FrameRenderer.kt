@@ -54,6 +54,17 @@ object FrameRenderer {
         return out
     }
 
+    /** Fraction (0..1) of the photo's area that ends up inside the frame (before manual panning). */
+    fun visibleFraction(sw: Int, sh: Int, w: Int, h: Int, fit: FitMode, zoom: Float): Float {
+        val fw = sw.toFloat()
+        val fh = sh.toFloat()
+        val base = if (fit == FitMode.FILL) max(w / fw, h / fh) else min(w / fw, h / fh)
+        val scale = base * zoom.coerceIn(0.5f, 6f)
+        val vw = min(fw, w / scale)
+        val vh = min(fh, h / scale)
+        return (vw / fw) * (vh / fh)
+    }
+
     /** Keep the photo covering the frame when it is larger than the frame, inside it when smaller. */
     private fun clampCenter(c: Float, d: Float, len: Float): Float =
         if (d >= len) c.coerceIn(len - d / 2f, d / 2f) else c.coerceIn(d / 2f, len - d / 2f)
